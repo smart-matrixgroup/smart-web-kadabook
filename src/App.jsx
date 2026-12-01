@@ -454,6 +454,10 @@ export default function App() {
             <p className="lead">
               Digital accounting, simplified for all shops.
             </p>
+            <p className="google-data-note">
+              KadaBook uses your Google account to sign in and to back up your
+              shop data to your own Google Drive.
+            </p>
             <div className="final-actions">
               <a className="pill wa" {...whatsappProps}>
                 Get started on WhatsApp

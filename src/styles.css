@@ -539,6 +539,13 @@ button:focus-visible {
   margin-left: auto;
   margin-right: auto;
 }
+.final .google-data-note {
+  max-width: 540px;
+  margin: 12px auto 0;
+  color: var(--mu);
+  font-size: 14px;
+  line-height: 1.6;
+}
 .final-actions {
   display: flex;
   flex-wrap: wrap;
