@@ -409,7 +409,6 @@ export default function App() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#how">How it works</a>
-          <a href="#why">Why KadaBook</a>
           <a href="#screens">Screens</a>
           <a
             className="nav-legal"
