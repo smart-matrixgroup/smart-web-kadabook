@@ -145,19 +145,26 @@ header nav a:not(.pill):hover {
   color: var(--cy);
   flex: none;
 }
-header nav .pill.presentation {
-  background: #ffffff;
-  color: #02112b;
-  border-color: #ffffff;
-  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.22);
+header nav a.nav-legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: 0.2s;
 }
-header nav .pill.presentation svg {
-  color: #02112b;
+header nav a.nav-legal svg {
+  color: var(--cy);
+  flex: none;
 }
-header nav .pill.presentation:hover {
-  background: #e6f4ff;
-  border-color: #e6f4ff;
-  color: #02112b;
+header nav a.nav-legal:hover {
+  color: #fff;
+  background: rgba(79, 209, 255, 0.12);
 }
 a:focus-visible,
 button:focus-visible {
@@ -682,8 +689,64 @@ footer {
   background: rgba(79, 209, 255, 0.07);
 }
 @media (max-width: 900px) {
-  header nav a:not(.pill) {
+  header nav a:not(.pill):not(.nav-legal) {
     display: none;
+  }
+}
+@media (max-width: 560px) {
+  header {
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+  }
+  header .brand {
+    font-size: 18px;
+    gap: 8px;
+  }
+  body.mob header .brand img,
+  header .brand img {
+    width: 38px;
+    height: 38px;
+  }
+  header nav {
+    gap: 2px;
+  }
+  header nav a.nav-legal {
+    padding: 6px 7px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  header nav a.nav-legal svg {
+    width: 14px;
+    height: 14px;
+  }
+  header nav .pill.wa {
+    padding: 9px 13px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 400px) {
+  header .brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  body.mob header .brand img,
+  header .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  header nav a.nav-legal span {
+    display: none;
+  }
+  header nav a.nav-legal {
+    padding: 8px;
+  }
+  header nav a.nav-legal svg {
+    width: 17px;
+    height: 17px;
+  }
+  header nav .pill.wa {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }
 body.mob .brand img {
