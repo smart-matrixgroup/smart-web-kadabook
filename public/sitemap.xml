@@ -1,7 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kadabook.app/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kadabook.app/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://kadabook.app/ta/"/>
+    <xhtml:link rel="alternate" hreflang="si" href="https://kadabook.app/si/"/>
+  </url>
+  <url>
+    <loc>https://kadabook.app/ta/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kadabook.app/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://kadabook.app/ta/"/>
+    <xhtml:link rel="alternate" hreflang="si" href="https://kadabook.app/si/"/>
+  </url>
+  <url>
+    <loc>https://kadabook.app/si/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kadabook.app/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://kadabook.app/ta/"/>
+    <xhtml:link rel="alternate" hreflang="si" href="https://kadabook.app/si/"/>
+  </url>
+  <url>
+    <loc>https://kadabook.app/features/billing/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/features/bluetooth-printer/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/features/credit-book/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/features/stock/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/features/reports/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/for/grocery/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/for/pharmacy/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kadabook.app/for/restaurant/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
