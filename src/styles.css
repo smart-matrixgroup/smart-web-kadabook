@@ -601,6 +601,13 @@ footer {
   color: var(--ink);
   font: 600 18px "Sora";
 }
+.fb span a {
+  color: var(--cy);
+  text-decoration: none;
+}
+.fb span a:hover {
+  text-decoration: underline;
+}
 .fl {
   display: flex;
   gap: 22px;

@@ -498,13 +498,46 @@ export default function App() {
             <img src={logo} data-img="logo" alt="" />
             <div>
               <b>KadaBook</b>
-              <span>Digital accounting, simplified for all shops.</span>
+              <span>
+                A product of{" "}
+                <a
+                  href="https://findoursmart.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SMART (PVT) LTD
+                </a>
+              </span>
             </div>
           </div>
           <div className="fl">
             <a href="#how">How it works</a>
             <a href="#why">Why KadaBook</a>
-            <a href="#screens">Screens</a>
+            <a href="./features/billing/">Billing</a>
+            <a href="./features/credit-book/">Credit Book</a>
+            <a href="./ta/">தமிழ்</a>
+            <a href="./si/">සිංහල</a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61596558056375"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook
+            </a>
+            <a
+              href="https://www.tiktok.com/@kadabook0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              TikTok
+            </a>
+            <a
+              href="https://www.youtube.com/@Kadabook-smart"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+            </a>
             <a className="wa" {...whatsappProps}>
               WhatsApp
             </a>
