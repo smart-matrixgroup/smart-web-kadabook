@@ -213,8 +213,15 @@ function Story() {
               <a className="pill" href="#how">
                 See how it works
               </a>
-              <a className="pill ghost" href="#why">
-                Why KadaBook
+              <a
+                className="pill presentation"
+                href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View KadaBook Presentation"
+              >
+                <Presentation size={17} strokeWidth={2} aria-hidden="true" />
+                <span>Presentation</span>
               </a>
             </div>
           )}
@@ -409,7 +416,6 @@ export default function App() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#how">How it works</a>
-          <a href="#screens">Screens</a>
           <a
             className="nav-legal"
             href="./privacy/"
@@ -432,8 +438,20 @@ export default function App() {
             <FileText size={16} strokeWidth={2} aria-hidden="true" />
             <span>Terms</span>
           </a>
-          <a className="pill wa" {...whatsappProps}>
-            WhatsApp us
+          <a
+            className="pill wa nav-wa"
+            aria-label="WhatsApp us"
+            title="WhatsApp us"
+            {...whatsappProps}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.16L2 22l4.98-1.52A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.36-5.14-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
+            </svg>
           </a>
         </nav>
       </header>
@@ -487,14 +505,6 @@ export default function App() {
             <a href="#how">How it works</a>
             <a href="#why">Why KadaBook</a>
             <a href="#screens">Screens</a>
-            <a
-              className="footer-icon-link"
-              href="./terms/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Terms of Use</span>
-            </a>
             <a className="wa" {...whatsappProps}>
               WhatsApp
             </a>
