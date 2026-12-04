@@ -444,11 +444,52 @@ button:focus-visible {
 .after {
   position: relative;
   z-index: 6;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      ellipse 65% 420px at 14% 8%,
+      rgba(29, 107, 255, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 460px at 88% 46%,
+      rgba(79, 209, 255, 0.11),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 380px at 50% 84%,
+      rgba(29, 107, 255, 0.13),
+      transparent 72%
+    ),
+    linear-gradient(rgba(120, 190, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 190, 255, 0.032) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
   box-shadow: 0 -60px 80px 24px var(--bg);
 }
 .after section {
+  position: relative;
   padding: 100px 22px 20px;
+}
+.after section + section::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 44px));
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(79, 209, 255, 0.22),
+    transparent
+  );
+  pointer-events: none;
 }
 .wrap {
   max-width: 1100px;
