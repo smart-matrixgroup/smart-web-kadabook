@@ -4,6 +4,7 @@ import { startOriginalScene } from "./originalScene.js";
 import { ICON_PATHS } from "./icons.js";
 import { siteConfig } from "./siteConfig.js";
 import ContactDialog from "./components/ContactDialog.jsx";
+import LegalDialog from "./components/LegalDialog.jsx";
 import logo from "./assets/logo.png";
 import dash from "./assets/H1-home-ta-v2.png";
 import menu from "./assets/P1-products.png";
@@ -381,6 +382,7 @@ function Screens() {
 export default function App() {
   const rootRef = useRef(null);
   const [contactOpen, setContactOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState(null);
   const number = String(siteConfig.whatsappNumber || "")
     .replace(/\s+/g, "")
     .replace(/^\+/, "");
@@ -419,8 +421,10 @@ export default function App() {
           <a
             className="nav-legal"
             href="./privacy/"
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.preventDefault();
+              setLegalTab("privacy");
+            }}
             aria-label="Privacy Policy"
             title="View KadaBook Privacy Policy"
           >
@@ -430,8 +434,10 @@ export default function App() {
           <a
             className="nav-legal"
             href="./terms/"
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.preventDefault();
+              setLegalTab("terms");
+            }}
             aria-label="Terms of Use"
             title="View KadaBook Terms of Use"
           >
@@ -580,7 +586,13 @@ export default function App() {
               <a href="#">English</a>
               <a href="./ta/">தமிழ்</a>
               <a href="./si/">සිංහල</a>
-              <a href="./privacy/" target="_blank" rel="noopener noreferrer">
+              <a
+                href="./privacy/"
+                onClick={(event) => {
+                  event.preventDefault();
+                  setLegalTab("privacy");
+                }}
+              >
                 Privacy Policy
               </a>
             </div>
@@ -614,6 +626,11 @@ export default function App() {
         open={contactOpen}
         onClose={() => setContactOpen(false)}
         whatsappNumber={number}
+      />
+      <LegalDialog
+        open={Boolean(legalTab)}
+        initialTab={legalTab || "privacy"}
+        onClose={() => setLegalTab(null)}
       />
     </div>
   );

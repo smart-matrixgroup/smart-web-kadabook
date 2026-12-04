@@ -58,6 +58,34 @@
   text-transform: uppercase;
 }
 
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #2b3b53;
+  border-radius: 99px;
+  background: #142035;
+  color: #e6f2ff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.legal-back:hover {
+  border-color: #5c91b6;
+  background: #1c2e47;
+}
+
+.legal-section a {
+  color: #4fd1ff;
+  text-decoration: underline;
+}
+
 .legal-close {
   display: inline-flex;
   flex: 0 0 40px;

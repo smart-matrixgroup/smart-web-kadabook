@@ -68,6 +68,23 @@
         font-weight: 700;
         text-decoration: none;
       }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--ln);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .back-btn:hover {
+        border-color: var(--cy);
+        color: var(--cy);
+      }
       nav {
         display: flex;
         align-items: center;
@@ -161,6 +178,7 @@
   <body>
     <header>
       <span class="brand">KadaBook</span>
+      <a class="back-btn" href="../">← Back</a>
     </header>
 
     <main>

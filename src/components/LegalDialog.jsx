@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { FileText, ShieldCheck, X } from "lucide-react";
+import { ArrowLeft, FileText, ShieldCheck, X } from "lucide-react";
 import "./legal-dialog.css";
 
 const PRIVACY_SECTIONS = [
@@ -12,16 +12,55 @@ const PRIVACY_SECTIONS = [
     body: "To run the app: keep your data in sync across your phones, create reports and receipts, send the WhatsApp reminders you choose to send to your own customers, and help you when you contact us. We do not use your business data for advertising.",
   },
   {
-    heading: "3. Where it is stored",
-    body: "Your data is stored securely with Google Firebase. KYC documents are kept in a private storage area that only KadaBook admins can open. If you connect Google Drive for backup, backup files are stored in your own Google Drive; KadaBook only accesses files it created (drive.file scope).",
+    heading: "3. Where it is stored & KYC verification",
+    body: (
+      <>
+        Your business data is stored securely with Google Firebase. If you
+        connect Google Drive for backup, backup files are stored in your own
+        Google Drive; KadaBook only accesses files it created (drive.file
+        scope).
+        <br />
+        <br />
+        KadaBook&apos;s use and transfer of information received from Google
+        APIs to any other app will adhere to the{" "}
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google API Services User Data Policy
+        </a>
+        , including the Limited Use requirements. We use Google user data only
+        to sign you in and to store your backup in your own Google Drive. We do
+        not sell it, share it with third parties, or use it for advertising.
+        <br />
+        <br />
+        When a shop registers, we collect shop and owner KYC documents (e.g. ID
+        and business documents) for account verification only. They are stored
+        securely in the administrator&apos;s Google Drive, accessed only by
+        authorised admin staff, never sold or shared, and deleted on request or
+        when the account is closed.
+      </>
+    ),
   },
   {
     heading: "4. Sharing",
     body: "We do not sell your data. We share it only with service providers that run the app for us (such as our cloud host), or when the law requires it.",
   },
   {
-    heading: "5. Your choices",
-    body: "Export your data at any time from More → Data tools. Ask us to delete your account and data from More → Delete my account. Disconnect Google Drive backup anytime in the app; files already in your Drive stay under your control.",
+    heading: "5. Your choices & account deletion",
+    body: (
+      <>
+        Export your data at any time from More → Data tools. You can request
+        account deletion directly in the app from More → Delete my account, or
+        by emailing{" "}
+        <a href="mailto:smart.kadabook@gmail.com">smart.kadabook@gmail.com</a>.
+        When your account is deleted, all shop data and any KYC documents stored
+        in the administrator&apos;s Google Drive are permanently deleted within
+        7 days. Disconnect Google Drive backup anytime in the app; files already
+        in your Drive stay under your control.
+      </>
+    ),
   },
   {
     heading: "6. Security",
@@ -102,6 +141,14 @@ export default function LegalDialog({ open, onClose, initialTab = "privacy" }) {
     >
       <div className="legal-panel">
         <div className="legal-topline">
+          <button
+            className="legal-back"
+            type="button"
+            onClick={onClose}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back</span>
+          </button>
           <span className="legal-eyebrow">SMART (PVT) LTD · KadaBook</span>
           <button
             className="legal-close"
@@ -140,7 +187,7 @@ export default function LegalDialog({ open, onClose, initialTab = "privacy" }) {
           {isPrivacy ? "Privacy Policy" : "Terms of Use"}
         </h2>
         <p className="legal-meta">
-          Updated 13 November 2026 · Contact:{" "}
+          Updated 1 December 2026 · Contact:{" "}
           <a href="mailto:matrixgroup.smart@gmail.com">
             matrixgroup.smart@gmail.com
           </a>
