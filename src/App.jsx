@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FileText, Presentation, ShieldCheck } from "lucide-react";
+import { Presentation, ShieldCheck } from "lucide-react";
 import { startOriginalScene } from "./originalScene.js";
 import { ICON_PATHS } from "./icons.js";
 import { siteConfig } from "./siteConfig.js";
@@ -379,6 +379,14 @@ function Screens({ t }) {
             </div>
           </div>
         </div>
+        <div className="screen-labels" aria-label="App screen highlights">
+          {t.screens.labels.map((label, index) => (
+            <span className="screen-tag" key={label}>
+              <span className="screen-tag-num">0{index + 1}</span>
+              {label}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -454,6 +462,29 @@ export default function App() {
             <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />
             <span>{t.nav.privacy}</span>
           </a>
+          <div className="nav-lang" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              className={lang === "en" ? "active" : undefined}
+              onClick={() => setLang("en")}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              className={lang === "ta" ? "active" : undefined}
+              onClick={() => setLang("ta")}
+            >
+              தமிழ்
+            </button>
+            <button
+              type="button"
+              className={lang === "si" ? "active" : undefined}
+              onClick={() => setLang("si")}
+            >
+              සිං
+            </button>
+          </div>
           <a
             className="pill wa nav-wa"
             aria-label={t.nav.whatsapp}
@@ -656,6 +687,16 @@ export default function App() {
         initialTab={legalTab || "privacy"}
         onClose={() => setLegalTab(null)}
       />
+      <a
+        className="fab-wa"
+        aria-label={t.nav.whatsapp}
+        title={t.nav.whatsapp}
+        {...whatsappProps}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.16L2 22l4.98-1.52A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.36-5.14-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
+        </svg>
+      </a>
     </div>
   );
 }

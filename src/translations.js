@@ -109,6 +109,7 @@ export const TRANSLATIONS = {
     screens: {
       title: "A closer look.",
       lead: "Point at a screen, or tap it, to bring it forward.",
+      labels: ["Products & Stock", "Quick Billing", "Monthly Profit"],
     },
     cta: {
       title: "Run your shop on KadaBook.",
@@ -254,6 +255,7 @@ export const TRANSLATIONS = {
     screens: {
       title: "ஆப் திரைகளைப் பாருங்கள்.",
       lead: "ஒரு திரையைத் தொட்டு அல்லது சுட்டிக்காட்டி முன்னால் கொண்டு வாருங்கள்.",
+      labels: ["பொருட்கள் & ஸ்டாக்", "விரைவு பில்லிங்", "மாதாந்திர லாபம்"],
     },
     cta: {
       title: "கடைபுக் மூலம் உங்கள் கடையை நடத்துங்கள்.",
@@ -399,6 +401,7 @@ export const TRANSLATIONS = {
     screens: {
       title: "වඩාත් සමීපව බලන්න.",
       lead: "ඉදිරියට ගෙන ඒමට තිරයක් මත තට්ටු කරන්න.",
+      labels: ["භාණ්ඩ සහ තොග", "ඉක්මන් බිල්පත්", "මාසික ලාභය"],
     },
     cta: {
       title: "KadaBook සමඟ ඔබේ සාප්පුව පවත්වාගෙන යන්න.",
