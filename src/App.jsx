@@ -494,52 +494,118 @@ export default function App() {
           </div>
         </section>
         <footer>
-          <div className="fb">
-            <img src={logo} data-img="logo" alt="" />
-            <div>
-              <b>KadaBook</b>
-              <span>
-                A product of{" "}
+          <div className="footer-grid">
+            <div className="footer-brand-col">
+              <div className="fb">
+                <img src={logo} data-img="logo" alt="KadaBook logo" />
+                <b>KadaBook</b>
+              </div>
+              <p className="footer-tagline">
+                Simple accounting for every shop.
+              </p>
+              <p className="footer-sub">
+                Sales, stock, expenses and udhaar credit on one Android phone.
+                Built for Sri Lanka in English, Tamil &amp; Sinhala.
+              </p>
+              <div className="footer-socials" aria-label="KadaBook social links">
                 <a
-                  href="https://findoursmart.com/"
+                  className="soc-btn soc-fb"
+                  href="https://www.facebook.com/profile.php?id=61596558056375"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="KadaBook on Facebook"
+                  title="Facebook"
                 >
-                  SMART (PVT) LTD
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H7.7v3h2.6v8h3.2Z" />
+                  </svg>
                 </a>
-              </span>
+                <a
+                  className="soc-btn soc-yt"
+                  href="https://www.youtube.com/@Kadabook-smart"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="KadaBook on YouTube"
+                  title="YouTube"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z" />
+                  </svg>
+                </a>
+                <a
+                  className="soc-btn soc-tt"
+                  href="https://www.tiktok.com/@kadabook0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="KadaBook on TikTok"
+                  title="TikTok"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.3 6.7a4.8 4.8 0 0 1-3-3.5h-3v12a2.6 2.6 0 1 1-1.9-2.5V9.6a5.6 5.6 0 1 0 4.9 5.6V9.2a7.8 7.8 0 0 0 4.5 1.4V7.6a4.8 4.8 0 0 1-1.5-.9Z" />
+                  </svg>
+                </a>
+                <a
+                  className="soc-btn soc-wa"
+                  aria-label="KadaBook on WhatsApp"
+                  title="WhatsApp"
+                  {...whatsappProps}
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.16L2 22l4.98-1.52A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.36-5.14-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-col">
+              <h4>Features</h4>
+              <a href="./features/billing/">Billing</a>
+              <a href="./features/bluetooth-printer/">Bluetooth Printer</a>
+              <a href="./features/credit-book/">Credit Book</a>
+              <a href="./features/stock/">Stock Control</a>
+              <a href="./features/reports/">Daily Profit Reports</a>
+            </div>
+
+            <div className="footer-col">
+              <h4>For Shops</h4>
+              <a href="./for/grocery/">Grocery Shops</a>
+              <a href="./for/pharmacy/">Pharmacies</a>
+              <a href="./for/restaurant/">Restaurants</a>
+              <a href="#how">How it works</a>
+              <a href="#why">Why KadaBook</a>
+            </div>
+
+            <div className="footer-col">
+              <h4>Languages &amp; Legal</h4>
+              <a href="#">English</a>
+              <a href="./ta/">தமிழ்</a>
+              <a href="./si/">සිංහල</a>
+              <a href="./privacy/" target="_blank" rel="noopener noreferrer">
+                Privacy Policy
+              </a>
             </div>
           </div>
-          <div className="fl">
-            <a href="#how">How it works</a>
-            <a href="#why">Why KadaBook</a>
-            <a href="./features/billing/">Billing</a>
-            <a href="./features/credit-book/">Credit Book</a>
-            <a href="./ta/">தமிழ்</a>
-            <a href="./si/">සිංහල</a>
+
+          <div className="footer-bottom">
+            <p>
+              © 2026 KadaBook · A product of{" "}
+              <a
+                href="https://findoursmart.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SMART (PVT) LTD
+              </a>
+              , Sri Lanka.
+            </p>
             <a
-              href="https://www.facebook.com/profile.php?id=61596558056375"
+              className="footer-badge"
+              href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Facebook
-            </a>
-            <a
-              href="https://www.tiktok.com/@kadabook0"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              TikTok
-            </a>
-            <a
-              href="https://www.youtube.com/@Kadabook-smart"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              YouTube
-            </a>
-            <a className="wa" {...whatsappProps}>
-              WhatsApp
+              <span className="dot-live" aria-hidden="true" />
+              Product Presentation
             </a>
           </div>
         </footer>

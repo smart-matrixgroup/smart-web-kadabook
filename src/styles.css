@@ -575,44 +575,152 @@ button:focus-visible {
   padding: 15px 32px;
 }
 footer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 70px auto 0;
-  padding: 32px 22px calc(36px + env(safe-area-inset-bottom, 0px));
+  padding: 44px 22px calc(32px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--ln);
   color: var(--mu);
-  font-size: 15px;
+  font-size: 14px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.45fr) repeat(3, minmax(130px, 1fr));
+  gap: 36px 28px;
+  align-items: start;
 }
 .fb {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .fb img {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(79, 209, 255, 0.35));
 }
 .fb b {
   display: block;
   color: var(--ink);
-  font: 600 18px "Sora";
+  font: 600 20px "Sora";
 }
-.fb span a {
+.footer-tagline {
+  margin: 14px 0 6px;
+  color: #dbe8f8;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.footer-sub {
+  margin: 0 0 18px;
+  color: var(--mu);
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 310px;
+}
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.soc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6);
+}
+.soc-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+.soc-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.soc-fb {
+  background: #1877f2;
+}
+.soc-yt {
+  background: #ff0000;
+}
+.soc-tt {
+  background: #0f172a;
+  border: 1px solid rgba(120, 190, 255, 0.28);
+}
+.soc-wa {
+  background: #22c55e;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col h4 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font: 600 14px "Sora";
+  letter-spacing: 0.01em;
+}
+.footer-col a {
+  color: var(--mu);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-col a:hover {
+  color: var(--cy);
+}
+.footer-bottom {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(120, 190, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.footer-bottom p {
+  margin: 0;
+  color: var(--mu);
+}
+.footer-bottom p a {
   color: var(--cy);
   text-decoration: none;
 }
-.fb span a:hover {
+.footer-bottom p a:hover {
   text-decoration: underline;
 }
-.fl {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
+.footer-badge {
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 190, 255, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.footer-badge:hover {
+  border-color: rgba(79, 209, 255, 0.5);
+  background: rgba(79, 209, 255, 0.1);
+}
+.dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cy);
+  box-shadow: 0 0 8px var(--cy);
 }
 .fl a,
 .fl button.footer-icon-link {
@@ -863,14 +971,21 @@ body.mob .p:not(.hero)::before {
   .shot:nth-child(2) {
     transform: none;
   }
-  footer {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
   }
-  .fb,
-  .fl {
-    justify-content: center;
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
