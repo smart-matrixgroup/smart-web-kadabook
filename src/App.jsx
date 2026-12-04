@@ -5,6 +5,7 @@ import { ICON_PATHS } from "./icons.js";
 import { siteConfig } from "./siteConfig.js";
 import ContactDialog from "./components/ContactDialog.jsx";
 import LegalDialog from "./components/LegalDialog.jsx";
+import { TRANSLATIONS } from "./translations.js";
 import logo from "./assets/logo.png";
 import dash from "./assets/H1-home-ta-v2.png";
 import menu from "./assets/P1-products.png";
@@ -124,7 +125,7 @@ function Icon({ name, big = false }) {
   );
 }
 
-function Story() {
+function Story({ t }) {
   const [fallbackSelections, setFallbackSelections] = useState({});
   const [reelIndex, setReelIndex] = useState(0);
   useEffect(() => {
@@ -172,12 +173,14 @@ function Story() {
   return (
     <>
       <canvas id="gl" aria-hidden="true" />
-      {storyPanels.map((panel, index) => (
+      {storyPanels.map((panel, index) => {
+        const tp = t.panels[index] || panel;
+        return (
         <section
           className={panel.className}
           data-i={index}
           data-icon={panel.icon}
-          data-eyebrow={panel.eyebrow}
+          data-eyebrow={tp.eyebrow}
           data-accent={panel.accent}
           style={{ "--story-accent": panel.accent }}
           key={panel.title}
@@ -187,10 +190,10 @@ function Story() {
             <div className="story-icon" aria-hidden="true">
               <Icon name={panel.icon} />
             </div>
-            <span>{String(index + 1).padStart(2, "0")} / {String(storyPanels.length).padStart(2, "0")} · {panel.eyebrow}</span>
+            <span>{String(index + 1).padStart(2, "0")} / {String(storyPanels.length).padStart(2, "0")} · {tp.eyebrow}</span>
           </div>
-          <h2>{panel.title}</h2>
-          <p>{panel.text}</p>
+          <h2>{tp.title}</h2>
+          <p>{tp.text}</p>
           {panel.chips?.length > 0 && (
             <ul className="feature-rows" aria-label={`${panel.navigationTitle} features and previews`}>
               {panel.chips.map((chip) => (
@@ -203,7 +206,7 @@ function Story() {
                     aria-pressed="false"
                   >
                     <Icon name={featureIcons[chip]} />
-                    <span>{chip}</span>
+                    <span>{tp.chips?.[chip] || chip}</span>
                   </button>
                 </li>
               ))}
@@ -212,7 +215,7 @@ function Story() {
           {index === 0 && (
             <div className="row">
               <a className="pill" href="#how">
-                See how it works
+                {t.hero.seeHow}
               </a>
               <a
                 className="pill presentation"
@@ -222,7 +225,7 @@ function Story() {
                 title="View KadaBook Presentation"
               >
                 <Presentation size={17} strokeWidth={2} aria-hidden="true" />
-                <span>Presentation</span>
+                <span>{t.hero.presentation}</span>
               </a>
             </div>
           )}
@@ -256,7 +259,8 @@ function Story() {
             </output>
           </div>
         </section>
-      ))}
+        );
+      })}
       <div className="dots" id="dots">
         {storyPanels.map((panel, index) => (
           <button
@@ -275,71 +279,72 @@ function Story() {
 
 const cardAccents = ["#4fd1ff", "#6aa6ff", "#46d8c8"];
 
-function HowItWorks() {
+function HowItWorks({ t }) {
   return (
     <section id="how">
       <div className="wrap">
-        <h2>Up and running in three steps.</h2>
+        <h2>{t.how.title}</h2>
         <div className="grid steps">
-          {steps.map((step, index) => (
-            <div
-              className="card rv"
-              style={{
-                "--d": index,
-                "--accent": cardAccents[index % cardAccents.length],
-              }}
-              key={step.title}
-            >
-              <Icon name={step.icon} big />
-              <b>{index + 1}</b>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))}
+          {steps.map((step, index) => {
+            const ts = t.how.steps[index] || step;
+            return (
+              <div
+                className="card rv"
+                style={{
+                  "--d": index,
+                  "--accent": cardAccents[index % cardAccents.length],
+                }}
+                key={step.title}
+              >
+                <Icon name={step.icon} big />
+                <b>{index + 1}</b>
+                <h3>{ts.title}</h3>
+                <p>{ts.text}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-function WhyKadaBook() {
+function WhyKadaBook({ t }) {
   return (
     <section id="why" className="why">
       <div className="wrap">
-        <h2>Everything a shop needs. Nothing it doesn’t.</h2>
-        <p className="lead">
-          The notebook, the calculator and the stock register, together in one
-          app.
-        </p>
+        <h2>{t.why.title}</h2>
+        <p className="lead">{t.why.lead}</p>
         <div className="grid">
-          {features.map((feature, index) => (
-            <div
-              className="card rv"
-              style={{
-                "--d": index,
-                "--accent": cardAccents[index % cardAccents.length],
-              }}
-              key={feature.title}
-            >
-              <Icon name={feature.icon} />
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-            </div>
-          ))}
+          {features.map((feature, index) => {
+            const tf = t.why.features[index] || feature;
+            return (
+              <div
+                className="card rv"
+                style={{
+                  "--d": index,
+                  "--accent": cardAccents[index % cardAccents.length],
+                }}
+                key={feature.title}
+              >
+                <Icon name={feature.icon} />
+                <h3>{tf.title}</h3>
+                <p>{tf.text}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-function Screens() {
+function Screens({ t }) {
   return (
     <section id="screens">
       <div className="wrap">
-        <h2>A closer look.</h2>
-        <p className="lead">
-          Point at a screen, or tap it, to bring it forward.
-        </p>
+        <h2>{t.screens.title}</h2>
+        <p className="lead">{t.screens.lead}</p>
         <div className="gal" id="gal">
           <canvas
             id="galc"
@@ -383,6 +388,18 @@ export default function App() {
   const rootRef = useRef(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [legalTab, setLegalTab] = useState(null);
+  const [lang, setLang] = useState("en");
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const switchLang = (nextLang) => (event) => {
+    event.preventDefault();
+    setLang(nextLang);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const number = String(siteConfig.whatsappNumber || "")
     .replace(/\s+/g, "")
     .replace(/^\+/, "");
@@ -409,7 +426,7 @@ export default function App() {
       style={{ "--story-scenes": storyPanels.length }}
     >
       <a className="kb-skip" href="#after">
-        Skip to content
+        {t.skip}
       </a>
       <header>
         <a className="brand" href="#">
@@ -417,7 +434,13 @@ export default function App() {
           KadaBook
         </a>
         <nav aria-label="Main navigation">
-          <a href="#how">How it works</a>
+          <a
+            href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.nav.how}
+          </a>
           <a
             className="nav-legal"
             href="./privacy/"
@@ -425,29 +448,16 @@ export default function App() {
               event.preventDefault();
               setLegalTab("privacy");
             }}
-            aria-label="Privacy Policy"
-            title="View KadaBook Privacy Policy"
+            aria-label={t.nav.privacy}
+            title={t.nav.privacy}
           >
             <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />
-            <span>Privacy Policy</span>
-          </a>
-          <a
-            className="nav-legal"
-            href="./terms/"
-            onClick={(event) => {
-              event.preventDefault();
-              setLegalTab("terms");
-            }}
-            aria-label="Terms of Use"
-            title="View KadaBook Terms of Use"
-          >
-            <FileText size={16} strokeWidth={2} aria-hidden="true" />
-            <span>Terms</span>
+            <span>{t.nav.privacy}</span>
           </a>
           <a
             className="pill wa nav-wa"
-            aria-label="WhatsApp us"
-            title="WhatsApp us"
+            aria-label={t.nav.whatsapp}
+            title={t.nav.whatsapp}
             {...whatsappProps}
           >
             <svg
@@ -461,11 +471,11 @@ export default function App() {
           </a>
         </nav>
       </header>
-      <Story />
+      <Story t={t} />
       <main className="after" id="after">
-        <HowItWorks />
-        <WhyKadaBook />
-        <Screens />
+        <HowItWorks t={t} />
+        <WhyKadaBook t={t} />
+        <Screens t={t} />
         <section className="final" id="cta">
           <div className="wrap">
             <img
@@ -474,27 +484,22 @@ export default function App() {
               data-img="logo"
               alt="KadaBook logo"
             />
-            <h2>Run your shop on KadaBook.</h2>
-            <p className="lead">
-              Digital accounting, simplified for all shops.
-            </p>
-            <p className="google-data-note">
-              KadaBook uses your Google account to sign in and to back up your
-              shop data to your own Google Drive.
-            </p>
+            <h2>{t.cta.title}</h2>
+            <p className="lead">{t.cta.lead}</p>
+            <p className="google-data-note">{t.cta.googleNote}</p>
             <div className="final-actions">
               <a className="pill wa" {...whatsappProps}>
-                Get started on WhatsApp
+                {t.cta.whatsapp}
               </a>
               <a
                 className="pill presentation"
                 href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="View KadaBook Presentation"
+                title={t.cta.presentation}
               >
                 <Presentation size={17} strokeWidth={2} aria-hidden="true" />
-                <span>Presentation</span>
+                <span>{t.cta.presentation}</span>
               </a>
             </div>
           </div>
@@ -506,13 +511,8 @@ export default function App() {
                 <img src={logo} data-img="logo" alt="KadaBook logo" />
                 <b>KadaBook</b>
               </div>
-              <p className="footer-tagline">
-                Simple accounting for every shop.
-              </p>
-              <p className="footer-sub">
-                Sales, stock, expenses and udhaar credit on one Android phone.
-                Built for Sri Lanka in English, Tamil &amp; Sinhala.
-              </p>
+              <p className="footer-tagline">{t.footer.tagline}</p>
+              <p className="footer-sub">{t.footer.sub}</p>
               <div className="footer-socials" aria-label="KadaBook social links">
                 <a
                   className="soc-btn soc-fb"
@@ -564,28 +564,52 @@ export default function App() {
             </div>
 
             <div className="footer-col">
-              <h4>Features</h4>
-              <a href="./features/billing/">Billing</a>
-              <a href="./features/bluetooth-printer/">Bluetooth Printer</a>
-              <a href="./features/credit-book/">Credit Book</a>
-              <a href="./features/stock/">Stock Control</a>
-              <a href="./features/reports/">Daily Profit Reports</a>
+              <h4>{t.footer.cols.features}</h4>
+              <a href="./features/billing/">{t.footer.links.billing}</a>
+              <a href="./features/bluetooth-printer/">{t.footer.links.printer}</a>
+              <a href="./features/credit-book/">{t.footer.links.credit}</a>
+              <a href="./features/stock/">{t.footer.links.stock}</a>
+              <a href="./features/reports/">{t.footer.links.reports}</a>
             </div>
 
             <div className="footer-col">
-              <h4>For Shops</h4>
-              <a href="./for/grocery/">Grocery Shops</a>
-              <a href="./for/pharmacy/">Pharmacies</a>
-              <a href="./for/restaurant/">Restaurants</a>
-              <a href="#how">How it works</a>
-              <a href="#why">Why KadaBook</a>
+              <h4>{t.footer.cols.forShops}</h4>
+              <a href="./for/grocery/">{t.footer.links.grocery}</a>
+              <a href="./for/pharmacy/">{t.footer.links.pharmacy}</a>
+              <a href="./for/restaurant/">{t.footer.links.restaurant}</a>
+              <a
+                href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.footer.links.how}
+              </a>
+              <a href="#why">{t.footer.links.why}</a>
             </div>
 
             <div className="footer-col">
-              <h4>Languages &amp; Legal</h4>
-              <a href="#">English</a>
-              <a href="./ta/">தமிழ்</a>
-              <a href="./si/">සිංහල</a>
+              <h4>{t.footer.cols.languages}</h4>
+              <a
+                href="#"
+                className={lang === "en" ? "active-lang" : undefined}
+                onClick={switchLang("en")}
+              >
+                English
+              </a>
+              <a
+                href="./ta/"
+                className={lang === "ta" ? "active-lang" : undefined}
+                onClick={switchLang("ta")}
+              >
+                தமிழ்
+              </a>
+              <a
+                href="./si/"
+                className={lang === "si" ? "active-lang" : undefined}
+                onClick={switchLang("si")}
+              >
+                සිංහල
+              </a>
               <a
                 href="./privacy/"
                 onClick={(event) => {
@@ -593,14 +617,14 @@ export default function App() {
                   setLegalTab("privacy");
                 }}
               >
-                Privacy Policy
+                {t.footer.links.privacy}
               </a>
             </div>
           </div>
 
           <div className="footer-bottom">
             <p>
-              © 2026 KadaBook · A product of{" "}
+              {t.footer.copyright}{" "}
               <a
                 href="https://findoursmart.com/"
                 target="_blank"
@@ -608,7 +632,7 @@ export default function App() {
               >
                 SMART (PVT) LTD
               </a>
-              , Sri Lanka.
+              {t.footer.country}
             </p>
             <a
               className="footer-badge"
@@ -617,7 +641,7 @@ export default function App() {
               rel="noopener noreferrer"
             >
               <span className="dot-live" aria-hidden="true" />
-              Product Presentation
+              {t.footer.presentation}
             </a>
           </div>
         </footer>

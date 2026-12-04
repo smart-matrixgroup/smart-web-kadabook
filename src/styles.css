@@ -672,8 +672,12 @@ footer {
   font-size: 14px;
   transition: color 0.2s;
 }
-.footer-col a:hover {
+.footer-col a:hover,
+.footer-col a.active-lang {
   color: var(--cy);
+}
+.footer-col a.active-lang {
+  font-weight: 600;
 }
 .footer-bottom {
   margin-top: 36px;
