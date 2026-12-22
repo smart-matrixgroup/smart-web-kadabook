@@ -1972,9 +1972,27 @@ export function startOriginalScene(root, IMG) {
     paintReel(previewCtx, 0);
     previewTex.needsUpdate = true;
     const t0 = performance.now();
+    let currentSources = { ...IMG };
     repaintOnLoad = () => {
       paintedScreen = "";
       staticFrameKey = "";
+    };
+    root._updateSceneImages = (nextImages) => {
+      const changed = {};
+      for (const [key, src] of Object.entries(nextImages)) {
+        if (src && currentSources[key] !== src) {
+          changed[key] = src;
+          currentSources[key] = src;
+        }
+      }
+      if (Object.keys(changed).length === 0) return;
+      runtime.loadImages(changed, {
+        onImageLoad: (key, img) => {
+          L[key] = img;
+          galleryRepainters[key]?.();
+          repaintOnLoad?.();
+        },
+      });
     };
     function tick(now) {
       requestAnimationFrame(tick);

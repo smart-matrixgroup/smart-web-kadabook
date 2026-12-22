@@ -23,6 +23,18 @@ import customers from "./assets/C4-customers.png";
 import bill from "./assets/S8-bill.png";
 import payment from "./assets/S9-payment.png";
 import printPreview from "./assets/S14-print-preview.png";
+import enQuickSale from "./assets/english/S1-main.png";
+import enSale from "./assets/english/S7-menu-sale.png";
+import enBill from "./assets/english/S8-bill.png";
+import enPayment from "./assets/english/S9-payment.png";
+import enHold from "./assets/english/S11-hold-list.png";
+import enPrintPreview from "./assets/english/S14-print-preview.png";
+import siQuickSale from "./assets/sinhala/S1-main.png";
+import siSale from "./assets/sinhala/S7-menu-sale.png";
+import siBill from "./assets/sinhala/S8-bill.png";
+import siPayment from "./assets/sinhala/S9-payment.png";
+import siHold from "./assets/sinhala/S11-hold-list.png";
+import siPrintPreview from "./assets/sinhala/S14-print-preview.png";
 import productEdit from "./assets/P4-product-edit.png";
 import restock from "./assets/P5-restock.png";
 import excel from "./assets/M11-excel-tools.png";
@@ -38,7 +50,7 @@ import {
 
 const gmenu = menu,
   gsale = sale;
-const images = {
+const baseImages = {
   logo,
   dash,
   sale,
@@ -62,6 +74,30 @@ const images = {
   restock,
   excel,
   language,
+};
+
+const imagesByLang = {
+  ta: baseImages,
+  en: {
+    ...baseImages,
+    quickSale: enQuickSale,
+    sale: enSale,
+    gsale: enSale,
+    bill: enBill,
+    payment: enPayment,
+    hold: enHold,
+    printPreview: enPrintPreview,
+  },
+  si: {
+    ...baseImages,
+    quickSale: siQuickSale,
+    sale: siSale,
+    gsale: siSale,
+    bill: siBill,
+    payment: siPayment,
+    hold: siHold,
+    printPreview: siPrintPreview,
+  },
 };
 
 const steps = [
@@ -125,7 +161,7 @@ function Icon({ name, big = false }) {
   );
 }
 
-function Story({ t }) {
+function Story({ t, images }) {
   const [fallbackSelections, setFallbackSelections] = useState({});
   const [reelIndex, setReelIndex] = useState(0);
   useEffect(() => {
@@ -340,7 +376,7 @@ function WhyKadaBook({ t }) {
   );
 }
 
-function Screens({ t }) {
+function Screens({ t, images }) {
   return (
     <section id="screens">
       <div className="wrap">
@@ -356,7 +392,7 @@ function Screens({ t }) {
           <div className="shots">
             <div className="shot">
               <img
-                src={gmenu}
+                src={images.gmenu}
                 data-img="gmenu"
                 alt="Menu screen"
                 loading="lazy"
@@ -365,7 +401,7 @@ function Screens({ t }) {
             </div>
             <div className="shot">
               <img
-                src={gsale}
+                src={images.gsale}
                 data-img="gsale"
                 alt="New sale screen"
                 loading="lazy"
@@ -374,7 +410,7 @@ function Screens({ t }) {
             </div>
             <div className="shot">
               <img
-                src={gmonth}
+                src={images.gmonth}
                 data-img="gmonth"
                 alt="Monthly reports screen"
                 loading="lazy"
@@ -402,6 +438,7 @@ export default function App() {
   const [legalTab, setLegalTab] = useState(null);
   const [lang, setLang] = useState("en");
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  const activeImages = imagesByLang[lang] || baseImages;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -417,7 +454,10 @@ export default function App() {
     .replace(/^\+/, "");
   const hasNumber = /^\d{7,15}$/.test(number);
   const whatsappUrl = hasNumber ? `https://wa.me/${number}` : "https://wa.me/";
-  useEffect(() => startOriginalScene(rootRef.current, images), []);
+  useEffect(() => startOriginalScene(rootRef.current, activeImages), []);
+  useEffect(() => {
+    rootRef.current?._updateSceneImages?.(activeImages);
+  }, [activeImages]);
   const onWhatsApp = (event) => {
     if (!hasNumber) {
       event.preventDefault();
@@ -491,11 +531,11 @@ export default function App() {
           </div>
         </nav>
       </header>
-      <Story t={t} />
+      <Story t={t} images={activeImages} />
       <main className="after" id="after">
         <HowItWorks t={t} />
         <WhyKadaBook t={t} />
-        <Screens t={t} />
+        <Screens t={t} images={activeImages} />
         <section className="final" id="cta">
           <div className="wrap cta-card">
             <img
