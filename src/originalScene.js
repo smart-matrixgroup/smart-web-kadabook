@@ -701,7 +701,9 @@ export function startOriginalScene(root, IMG) {
       btns: [...p.querySelectorAll("a.pill")].map((a) => ({
         t: a.textContent.trim(),
         href: a.getAttribute("href"),
-        ghost: a.classList.contains("ghost"),
+        target: a.getAttribute("target"),
+        ghost:
+          a.classList.contains("ghost") || a.classList.contains("presentation"),
       })),
     }));
     sceneLast = Math.max(1, PDATA.length - 1);
@@ -1155,6 +1157,7 @@ export function startOriginalScene(root, IMG) {
           const m = mkPlane(w, bh, (g) => paint(g));
           add(m, pad + x + w / 2, y + bh / 2, 0.1, "btn", {
             href: b.href,
+            target: b.target,
             redraw: (state) => {
               paint(m.material.map.image.getContext("2d"), state);
               m.material.map.needsUpdate = true;
@@ -1572,10 +1575,17 @@ export function startOriginalScene(root, IMG) {
       if (!moved && sameControl) {
         if (hoverEl?.kind === "chip")
           selectDemo(hoverEl.sceneIndex, hoverEl.label);
-        else if (hoverEl?.href)
-          document
-            .querySelector(hoverEl.href)
-            ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        else if (hoverEl?.href) {
+          if (hoverEl.href.startsWith("#")) {
+            document
+              .querySelector(hoverEl.href)
+              ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          } else if (hoverEl.target === "_blank") {
+            window.open(hoverEl.href, "_blank", "noopener,noreferrer");
+          } else {
+            window.location.assign(hoverEl.href);
+          }
+        }
       }
       paintControls();
       staticFrameKey = "";
