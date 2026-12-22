@@ -23,17 +23,41 @@ import customers from "./assets/C4-customers.png";
 import bill from "./assets/S8-bill.png";
 import payment from "./assets/S9-payment.png";
 import printPreview from "./assets/S14-print-preview.png";
+import taS2Customer from "./assets/S2-customer.png";
+import taS3Note from "./assets/S3-note.png";
+import taS4CashSaved from "./assets/S4-cash-saved.png";
+import taS5Credit from "./assets/S5-credit.png";
+import taS6Saved from "./assets/S6-saved.png";
+import taS10MenuSaved from "./assets/S10-menu-saved.png";
+import taS12HoldResumeQuick from "./assets/S12-hold-resume-quick.png";
+import taS13HoldResumeMenu from "./assets/S13-hold-resume-menu.png";
 import enQuickSale from "./assets/english/S1-main.png";
+import enS2Customer from "./assets/english/S2-customer.png";
+import enS3Note from "./assets/english/S3-note.png";
+import enS4CashSaved from "./assets/english/S4-cash-saved.png";
+import enS5Credit from "./assets/english/S5-credit.png";
+import enS6Saved from "./assets/english/S6-saved.png";
 import enSale from "./assets/english/S7-menu-sale.png";
 import enBill from "./assets/english/S8-bill.png";
 import enPayment from "./assets/english/S9-payment.png";
+import enS10MenuSaved from "./assets/english/S10-menu-saved.png";
 import enHold from "./assets/english/S11-hold-list.png";
+import enS12HoldResumeQuick from "./assets/english/S12-hold-resume-quick.png";
+import enS13HoldResumeMenu from "./assets/english/S13-hold-resume-menu.png";
 import enPrintPreview from "./assets/english/S14-print-preview.png";
 import siQuickSale from "./assets/sinhala/S1-main.png";
+import siS2Customer from "./assets/sinhala/S2-customer.png";
+import siS3Note from "./assets/sinhala/S3-note.png";
+import siS4CashSaved from "./assets/sinhala/S4-cash-saved.png";
+import siS5Credit from "./assets/sinhala/S5-credit.png";
+import siS6Saved from "./assets/sinhala/S6-saved.png";
 import siSale from "./assets/sinhala/S7-menu-sale.png";
 import siBill from "./assets/sinhala/S8-bill.png";
 import siPayment from "./assets/sinhala/S9-payment.png";
+import siS10MenuSaved from "./assets/sinhala/S10-menu-saved.png";
 import siHold from "./assets/sinhala/S11-hold-list.png";
+import siS12HoldResumeQuick from "./assets/sinhala/S12-hold-resume-quick.png";
+import siS13HoldResumeMenu from "./assets/sinhala/S13-hold-resume-menu.png";
 import siPrintPreview from "./assets/sinhala/S14-print-preview.png";
 import productEdit from "./assets/P4-product-edit.png";
 import restock from "./assets/P5-restock.png";
@@ -70,6 +94,14 @@ const baseImages = {
   bill,
   payment,
   printPreview,
+  s2Customer: taS2Customer,
+  s3Note: taS3Note,
+  s4CashSaved: taS4CashSaved,
+  s5Credit: taS5Credit,
+  s6Saved: taS6Saved,
+  s10MenuSaved: taS10MenuSaved,
+  s12HoldResumeQuick: taS12HoldResumeQuick,
+  s13HoldResumeMenu: taS13HoldResumeMenu,
   productEdit,
   restock,
   excel,
@@ -81,21 +113,37 @@ const imagesByLang = {
   en: {
     ...baseImages,
     quickSale: enQuickSale,
+    s2Customer: enS2Customer,
+    s3Note: enS3Note,
+    s4CashSaved: enS4CashSaved,
+    s5Credit: enS5Credit,
+    s6Saved: enS6Saved,
     sale: enSale,
     gsale: enSale,
     bill: enBill,
     payment: enPayment,
+    s10MenuSaved: enS10MenuSaved,
     hold: enHold,
+    s12HoldResumeQuick: enS12HoldResumeQuick,
+    s13HoldResumeMenu: enS13HoldResumeMenu,
     printPreview: enPrintPreview,
   },
   si: {
     ...baseImages,
     quickSale: siQuickSale,
+    s2Customer: siS2Customer,
+    s3Note: siS3Note,
+    s4CashSaved: siS4CashSaved,
+    s5Credit: siS5Credit,
+    s6Saved: siS6Saved,
     sale: siSale,
     gsale: siSale,
     bill: siBill,
     payment: siPayment,
+    s10MenuSaved: siS10MenuSaved,
     hold: siHold,
+    s12HoldResumeQuick: siS12HoldResumeQuick,
+    s13HoldResumeMenu: siS13HoldResumeMenu,
     printPreview: siPrintPreview,
   },
 };

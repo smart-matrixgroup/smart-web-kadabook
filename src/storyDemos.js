@@ -109,8 +109,19 @@ export const storyPanels = [
 export const previewReelKeys = [
   "dash",
   "quickSale",
+  "s2Customer",
+  "s3Note",
+  "s4CashSaved",
+  "s5Credit",
+  "s6Saved",
   "sale",
   "bill",
+  "payment",
+  "s10MenuSaved",
+  "hold",
+  "s12HoldResumeQuick",
+  "s13HoldResumeMenu",
+  "printPreview",
   "salesList",
   "credit",
   "reminder",
@@ -121,7 +132,6 @@ export const previewReelKeys = [
   "gmonth",
   "kitchen",
   "staff",
-  "printPreview",
   "excel",
 ];
 export const defaultStoryScreens = storyPanels.map((panel) => panel.screen);
