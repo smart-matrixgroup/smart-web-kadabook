@@ -112,6 +112,9 @@ const imagesByLang = {
   ta: baseImages,
   en: {
     ...baseImages,
+    dash: enSale,
+    gmenu: enQuickSale,
+    gmonth: enPrintPreview,
     quickSale: enQuickSale,
     s2Customer: enS2Customer,
     s3Note: enS3Note,
@@ -130,6 +133,9 @@ const imagesByLang = {
   },
   si: {
     ...baseImages,
+    dash: siSale,
+    gmenu: siQuickSale,
+    gmonth: siPrintPreview,
     quickSale: siQuickSale,
     s2Customer: siS2Customer,
     s3Note: siS3Note,
