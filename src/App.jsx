@@ -249,7 +249,8 @@ function Story({ t }) {
                     ? "KadaBook app preview playing on the phone"
                     : `${fallbackSelections[index]?.label || defaultScreenLabels[index]} app preview`
                 }
-                loading="lazy"
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
               />
             ) : (
               <span>Screenshot not supplied</span>
@@ -359,6 +360,7 @@ function Screens({ t }) {
                 data-img="gmenu"
                 alt="Menu screen"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="shot">
@@ -367,6 +369,7 @@ function Screens({ t }) {
                 data-img="gsale"
                 alt="New sale screen"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="shot">
@@ -375,6 +378,7 @@ function Screens({ t }) {
                 data-img="gmonth"
                 alt="Monthly reports screen"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

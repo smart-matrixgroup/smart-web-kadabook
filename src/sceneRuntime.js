@@ -178,36 +178,59 @@ export function createSceneRuntime(root) {
     restoreInitialAnchor();
   }
 
-  async function loadImages(images) {
+  async function loadImages(images, options = {}) {
+    const {
+      priorityKeys = [],
+      timeoutMs = 4500,
+      onImageLoad,
+    } = options;
     const loaded = {};
-    await Promise.all(
-      Object.entries(images).map(
-        ([key, source]) =>
-          new Promise((resolve, reject) => {
-            const image = new Image();
-            const cancel = () => {
-              image.onload = null;
-              image.onerror = null;
-              resolve();
-            };
-            pendingImages.add(cancel);
-            image.onload = () => {
-              image.onload = null;
-              image.onerror = null;
-              pendingImages.delete(cancel);
-              loaded[key] = image;
-              resolve();
-            };
-            image.onerror = () => {
-              pendingImages.delete(cancel);
-              image.onload = null;
-              image.onerror = null;
-              reject(new Error(`Unable to load the ${key} screenshot`));
-            };
-            image.src = source;
-          }),
-      ),
-    );
+    const entries = Object.entries(images);
+    const prioritySet = new Set(priorityKeys);
+
+    const loadOne = ([key, source]) =>
+      new Promise((resolve) => {
+        const image = new Image();
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          image.onload = null;
+          image.onerror = null;
+          pendingImages.delete(cancel);
+          resolve();
+        };
+        const cancel = () => finish();
+        pendingImages.add(cancel);
+        image.decoding = "async";
+        image.onload = () => {
+          loaded[key] = image;
+          onImageLoad?.(key, image);
+          finish();
+        };
+        image.onerror = () => finish();
+        image.src = source;
+        if (image.complete && image.naturalWidth > 0) {
+          loaded[key] = image;
+          onImageLoad?.(key, image);
+          finish();
+        }
+      });
+
+    const priorityPromises = [];
+    for (const entry of entries) {
+      const p = loadOne(entry);
+      if (prioritySet.size === 0 || prioritySet.has(entry[0])) {
+        priorityPromises.push(p);
+      }
+    }
+
+    if (priorityPromises.length > 0) {
+      await Promise.race([
+        Promise.all(priorityPromises),
+        new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+      ]);
+    }
     return loaded;
   }
 

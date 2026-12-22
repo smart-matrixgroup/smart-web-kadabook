@@ -40,7 +40,16 @@ export function startOriginalScene(root, IMG) {
   document.querySelectorAll(".rv").forEach((el) => io.observe(el));
   async function initialize() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const L = await runtime.loadImages(IMG);
+    const galleryRepainters = {};
+    let repaintOnLoad = null;
+    const L = await runtime.loadImages(IMG, {
+      priorityKeys: ["logo", "dash"],
+      timeoutMs: 3500,
+      onImageLoad: (key) => {
+        galleryRepainters[key]?.();
+        repaintOnLoad?.();
+      },
+    });
     if (runtime.disposed) return;
     try {
       await Promise.race([
@@ -54,7 +63,7 @@ export function startOriginalScene(root, IMG) {
           document.fonts.load("500 14px 'Manrope'"),
           document.fonts.load("600 15px 'Manrope'"),
         ]),
-        new Promise((r) => setTimeout(r, 2500)),
+        new Promise((r) => setTimeout(r, 800)),
       ]);
     } catch (e) {}
     if (runtime.disposed) return;
@@ -204,7 +213,9 @@ export function startOriginalScene(root, IMG) {
           h = im.height * s;
         c.drawImage(im, (SW - w) / 2, (SH - h) / 2, w, h);
       } else {
-        c.drawImage(L.logo, SW / 2 - 48, SH / 2 - 130, 96, 96);
+        if (L.logo && L.logo.width) {
+          c.drawImage(L.logo, SW / 2 - 48, SH / 2 - 130, 96, 96);
+        }
         c.textAlign = "center";
         c.fillStyle = "#e6f3ff";
         c.font = "600 27px 'Outfit'";
@@ -1659,19 +1670,22 @@ export function startOriginalScene(root, IMG) {
         q.width = 480;
         q.height = 1020;
         const x = q.getContext("2d");
-        x.save();
-        rr(x, 0, 0, 480, 1020, 54);
-        x.clip();
-        x.fillStyle = "#f5f7fc";
-        x.fillRect(0, 0, 480, 1020);
-        const im = L[k];
-        if (im && im.width) {
-          const s = Math.min(480 / im.width, 1020 / im.height),
-            w = im.width * s,
-            h = im.height * s;
-          x.drawImage(im, (480 - w) / 2, (1020 - h) / 2, w, h);
-        }
-        x.restore();
+        const paintGalleryCard = () => {
+          x.save();
+          rr(x, 0, 0, 480, 1020, 54);
+          x.clip();
+          x.fillStyle = "#f5f7fc";
+          x.fillRect(0, 0, 480, 1020);
+          const im = L[k];
+          if (im && im.width) {
+            const s = Math.min(480 / im.width, 1020 / im.height),
+              w = im.width * s,
+              h = im.height * s;
+            x.drawImage(im, (480 - w) / 2, (1020 - h) / 2, w, h);
+          }
+          x.restore();
+        };
+        paintGalleryCard();
         const g = new THREE.Group();
         g.userData.i = i;
         const add = (geo, mat, z) => {
@@ -1691,9 +1705,14 @@ export function startOriginalScene(root, IMG) {
           }),
           0.062,
         );
+        const scrMap = tex(q);
+        galleryRepainters[k] = () => {
+          paintGalleryCard();
+          scrMap.needsUpdate = true;
+        };
         const scr = add(
           screenGeo,
-          new THREE.MeshBasicMaterial({ map: tex(q), transparent: true }),
+          new THREE.MeshBasicMaterial({ map: scrMap, transparent: true }),
           0.0635,
         );
         add(
@@ -1953,6 +1972,10 @@ export function startOriginalScene(root, IMG) {
     paintReel(previewCtx, 0);
     previewTex.needsUpdate = true;
     const t0 = performance.now();
+    repaintOnLoad = () => {
+      paintedScreen = "";
+      staticFrameKey = "";
+    };
     function tick(now) {
       requestAnimationFrame(tick);
       if (root.ownerDocument.hidden) return;
