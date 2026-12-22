@@ -485,21 +485,6 @@ export default function App() {
               සිං
             </button>
           </div>
-          <a
-            className="pill wa nav-wa"
-            aria-label={t.nav.whatsapp}
-            title={t.nav.whatsapp}
-            {...whatsappProps}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.16L2 22l4.98-1.52A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.36-5.14-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
-            </svg>
-          </a>
         </nav>
       </header>
       <Story t={t} />
@@ -508,7 +493,7 @@ export default function App() {
         <WhyKadaBook t={t} />
         <Screens t={t} />
         <section className="final" id="cta">
-          <div className="wrap">
+          <div className="wrap cta-card">
             <img
               className="biglogo"
               src={logo}
@@ -595,27 +580,25 @@ export default function App() {
             </div>
 
             <div className="footer-col">
-              <h4>{t.footer.cols.features}</h4>
-              <a href="./features/billing/">{t.footer.links.billing}</a>
-              <a href="./features/bluetooth-printer/">{t.footer.links.printer}</a>
-              <a href="./features/credit-book/">{t.footer.links.credit}</a>
-              <a href="./features/stock/">{t.footer.links.stock}</a>
-              <a href="./features/reports/">{t.footer.links.reports}</a>
-            </div>
-
-            <div className="footer-col">
-              <h4>{t.footer.cols.forShops}</h4>
-              <a href="./for/grocery/">{t.footer.links.grocery}</a>
-              <a href="./for/pharmacy/">{t.footer.links.pharmacy}</a>
-              <a href="./for/restaurant/">{t.footer.links.restaurant}</a>
-              <a
-                href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.footer.links.how}
-              </a>
-              <a href="#why">{t.footer.links.why}</a>
+              <h4>{t.footer.cols.features} &amp; {t.footer.cols.forShops}</h4>
+              <div className="footer-links-2col">
+                <a href="./features/billing/">{t.footer.links.billing}</a>
+                <a href="./for/grocery/">{t.footer.links.grocery}</a>
+                <a href="./features/bluetooth-printer/">{t.footer.links.printer}</a>
+                <a href="./for/pharmacy/">{t.footer.links.pharmacy}</a>
+                <a href="./features/credit-book/">{t.footer.links.credit}</a>
+                <a href="./for/restaurant/">{t.footer.links.restaurant}</a>
+                <a href="./features/stock/">{t.footer.links.stock}</a>
+                <a href="#why">{t.footer.links.why}</a>
+                <a href="./features/reports/">{t.footer.links.reports}</a>
+                <a
+                  href="https://smart-matrixgroup.github.io/kadabook-product-presentation/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.footer.links.how}
+                </a>
+              </div>
             </div>
 
             <div className="footer-col">
